@@ -21,6 +21,10 @@ import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTE
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+// AURORA RUNNER entrypoint: hand the archipelago flight game and its four
+// screenshots to the judge exactly as they sit beside this file.
+const auroraRunnerEntry = 'aurora-runner-flight';
+console.log(`Handing in ${auroraRunnerEntry}: 12 golden rings, then runway 36.`);
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
